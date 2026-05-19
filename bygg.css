@@ -1,0 +1,330 @@
+/* ==========================================================================
+   1. GRUNDINSTÄLLNINGAR & LAYOUT
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #FFDE00; /* Den karaktäristiska gula färgen */
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    height: 70px;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #FFDE00;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 700;
+}
+
+.nav-links a.active {
+    color: #FFDE00;
+}
+
+/* ARBETSYTA (SPLIT-SCREEN 50/50) */
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    height: calc(100vh - 70px);
+}
+
+/* ==========================================================================
+   2. VÄNSTER SIDA: FORMULÄR (INPUTS)
+   ========================================================================== */
+.editor-side {
+    padding: 40px 6% 40px 12%;
+    overflow-y: auto; /* Gör formulärsidan scrollbar */
+    height: 100%;
+}
+
+.form-container h2 {
+    font-size: 1.1rem;
+    margin: 30px 0 15px 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 900;
+}
+
+.form-container h2:first-child {
+    margin-top: 0;
+}
+
+/* Inputs & Textareas enligt din runda designskiss */
+.form-container input, 
+.form-container textarea {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent vit */
+    border: 2px solid transparent;
+    padding: 14px 22px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    outline: none;
+    transition: all 0.2s ease;
+    color: #000000;
+}
+
+.form-container input::placeholder,
+.form-container textarea::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.form-container textarea {
+    border-radius: 18px;
+    height: 110px;
+    resize: none; /* Stänger av manuell storleksändring */
+}
+
+/* Fokus-effekt när användaren klickar i ett fält */
+.form-container input:focus, 
+.form-container textarea:focus {
+    background-color: #ffffff;
+    border-color: #000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Rad för två mindre inputs (t.ex. datum och ort) */
+.input-row {
+    display: flex;
+    gap: 12px;
+}
+
+/* Behållare för dynamiska jobb/utbildningsblock */
+.dynamic-form-block {
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Dynamiska "+ Lägg till"-knappar */
+.btn-add {
+    background-color: transparent;
+    color: #000000;
+    border: 2px dashed #000000;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px 0 25px 0;
+    width: 100%; /* Sträcker ut sig snyggt i flödet */
+    transition: all 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: #000000;
+    color: #FFDE00;
+    border-style: solid;
+}
+
+/* ==========================================================================
+   3. HÖGER SIDA: LIVE PREVIEW & ATS-DOKUMENT
+   ========================================================================== */
+.preview-side {
+    padding: 40px 12% 40px 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    height: 100%;
+    overflow-y: auto; /* Gör att förhandsgranskningen kan scrollas om CV:t blir långt */
+}
+
+.preview-header {
+    margin-bottom: 20px;
+}
+
+/* Spara-knapp */
+.btn-save {
+    background-color: #000000;
+    color: #FFDE00;
+    border: none;
+    padding: 14px 45px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.btn-save:hover {
+    transform: scale(1.02);
+}
+
+/* DET VITA SIDA-PREVIEW (A4-PROPORTIONER) */
+.cv-preview-paper {
+    background-color: #ffffff;
+    width: 100%;
+    min-height: 297mm; /* Tvingar fram korrekt A4-höjd i förhållande till bredd */
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.12);
+    padding: 50px;
+    color: #222222;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Intern CV-typografi (Clean & ATS-vänlig) */
+.cv-header h1 {
+    font-size: 2.4rem;
+    color: #000000;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 2px;
+}
+
+.cv-subtitle {
+    font-size: 1.25rem;
+    color: #444444;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cv-contact {
+    font-size: 0.9rem;
+    color: #666666;
+    border-bottom: 2px solid #000000; /* Det kraftfulla svarta strecket under namnet */
+    padding-bottom: 15px;
+}
+
+.cv-linkedin-row {
+    margin-top: 5px;
+    color: #555555;
+}
+
+/* Sektioner inuti CV:t */
+.cv-section h3 {
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    color: #000000;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    letter-spacing: 0.8px;
+    font-weight: 700;
+}
+
+.cv-section p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #333333;
+}
+
+/* Dynamiska list-items (Jobb & Skola) */
+.cv-item {
+    margin-bottom: 18px;
+}
+
+.cv-item:last-child {
+    margin-bottom: 0;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.cv-item-header h4 {
+    font-size: 1.05rem;
+    color: #000000;
+    font-weight: 700;
+}
+
+.cv-date {
+    font-size: 0.85rem;
+    color: #555555;
+    font-weight: 600;
+}
+
+.cv-item-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #555555;
+    margin-top: 2px;
+    margin-bottom: 6px;
+}
+
+.cv-institution {
+    font-weight: 600;
+}
+
+.cv-item-place {
+    font-style: italic;
+}
+
+.cv-item-desc {
+    white-space: pre-line; /* Gör så att radbrytningar från textarean faktiskt syns på CV:t */
+    color: #444444 !important;
+}
+
+.cv-skills-list {
+    font-weight: 500;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #cc0000; /* Proffsig röd färg */
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-remove:hover {
+    background-color: rgba(204, 0, 0, 0.1); /* Ljusröd toning vid hovring */
+}
+
+/* ==========================================================================
+   4. RESPONSIVITET (MOBIL & SURFPLATTA)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .editor-side, .preview-side {
+        padding: 30px 4%;
+        height: auto;
+    }
+    .preview-side {
+        align-items: center;
+    }
+    .cv-preview-paper {
+        min-height: auto;
+        padding: 30px;
+    }
+}

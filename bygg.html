@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bygg CV - CV Direkt</title>
+    <link rel="stylesheet" href="bygg.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+
+    <custom-navbar></custom-navbar>
+    <main class="workspace">
+        <section class="editor-side">
+            <div class="form-container">
+                
+                <h2>1. Personuppgifter</h2>
+                <input type="text" id="input-name" placeholder="Fullständigt namn">
+                <input type="text" id="input-title" placeholder="Yrkesroll (t.ex. Frontend-utvecklare)">
+                <input type="email" id="input-email" placeholder="E-postadress">
+                <input type="tel" id="input-phone" placeholder="Telefonnummer">
+                <input type="text" id="input-location" placeholder="Ort/Stad (t.ex. Stockholm)">
+                <input type="text" id="input-linkedin" placeholder="LinkedIn-profil (valfritt)">
+
+                <h2>2. Profil</h2>
+                <textarea id="input-about" placeholder="Sammanfatta kort din yrkesroll, dina främsta styrkor och vad du söker. (3-4 meningar är lagom)"></textarea>
+
+                <h2>3. Arbetslivserfarenhet</h2>
+<div id="job-fields-container">
+    </div>
+<button type="button" id="add-job-btn" class="btn-add">+ Lägg till jobb</button>
+
+<h2>4. Utbildning</h2>
+<div id="edu-fields-container">
+    </div>
+<button type="button" id="add-edu-btn" class="btn-add">+ Lägg till utbildning</button>
+
+                <h2>5. Kompetenser & Färdigheter</h2>
+                <textarea id="input-skills" placeholder="Lista dina viktigaste färdigheter separerade med kommatecken (t.ex. JavaScript, Projektledning, CSS, Kundservice)"></textarea>
+
+                <h2>6. Språk</h2>
+                <input type="text" id="input-languages" placeholder="Språk och nivå (t.ex. Svenska (Modersmål), Engelska (Flytande))">
+            </div>
+        </section>
+
+        <section class="preview-side">
+            <div class="preview-header">
+                <button id="download-btn" class="btn-save">Spara CV</button>
+            </div>
+            
+            <div class="cv-preview-paper" id="cv-document">
+                
+                <div class="cv-header">
+                    <h1 id="view-name">Ditt Namn</h1>
+                    <p id="view-title" class="cv-subtitle">Din Yrkesroll</p>
+                    <div class="cv-contact">
+                        <span id="view-email">epost@adress.se</span> • 
+                        <span id="view-phone">070-123 45 67</span> • 
+                        <span id="view-location">Ort, Sverige</span>
+                        <div id="view-linkedin-container" class="cv-linkedin-row">
+                            <span id="view-linkedin">linkedin.com/in/dittnamn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h3>Professionell Sammanfattning</h3>
+                    <p id="view-about">Här kommer din sammanfattande profiltext att synas när du börjar skriva till vänster. En bra profiltext fångar rekryterarens intresse på 5 sekunder.</p>
+                </div>
+
+                <div class="cv-section">
+    <h3>Arbetslivserfarenhet</h3>
+    <div id="cv-job-list">
+        </div>
+</div>
+
+<div class="cv-section">
+    <h3>Utbildning</h3>
+    <div id="cv-edu-list">
+        </div>
+</div>
+
+                <div class="cv-section">
+                    <h3>Kompetenser & Färdigheter</h3>
+                    <p id="view-skills" class="cv-skills-list">JavaScript, HTML5, CSS3, Git, Responsiv Design, UI/UX-tänk</p>
+                </div>
+
+                <div class="cv-section">
+                    <h3>Språk</h3>
+                    <p id="view-languages">Svenska (Modersmål), Engelska (Flytande)</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="bygg.js"></script>
+</body>
+</html>

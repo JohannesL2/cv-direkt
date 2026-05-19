@@ -1,0 +1,170 @@
+/* Nollställ standardmarginaler */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #FFDE00; /* Den starka gula färgen */
+    color: #000000;
+}
+
+/* HERO CONTAINER */
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 40px;
+}
+
+.italic-text {
+    font-style: italic;
+}
+
+.white-text {
+    color: #ffffff;
+}
+
+/* KNAPPAR */
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-black {
+    background-color: #000000;
+    color: #FFDE00;
+}
+
+.btn-black:hover {
+    opacity: 0.9;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+.btn-outline:hover {
+    background-color: #000000;
+    color: #FFDE00;
+}
+
+/* IKONEN */
+.hero-image svg {
+    opacity: 0.9;
+}
+
+/* FEATURES SECTION */
+.features {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.feature-card {
+    flex: 1;
+    padding-bottom: 20px;
+}
+
+/* Skapar det tunna strecket mellan kolumnerna */
+.border-left {
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    padding-left: 40px;
+}
+
+.feature-card h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.feature-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 5px;
+}
+
+.micro-footer {
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.08); /* Ett väldigt diskret streck */
+}
+
+.micro-footer p {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.github-link {
+    color: #000000; /* Gör namnet svart för att det ska poppa lite mer */
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px; /* Mellanrum mellan ikon och text */
+    transition: opacity 0.2s;
+}
+
+.github-link:hover {
+    text-decoration: underline;
+    opacity: 0.7; /* Lätt toning när man hovrar */
+}
+
+.github-icon {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* RESPONSIVITET (Gör så att det ser bra ut på mobilen också) */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .cta-buttons {
+        justify-content: center;
+    }
+    .hero-image {
+        margin-top: 40px;
+    }
+    .features {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .border-left {
+        border-left: none;
+        padding-left: 0;
+    }
+}
