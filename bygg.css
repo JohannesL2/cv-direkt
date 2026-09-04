@@ -180,17 +180,20 @@ body {
     transform: scale(1.02);
 }
 
-/* DET VITA SIDA-PREVIEW (A4-PROPORTIONER) */
+/* 1. Tillåt förhandsgranskningen att växa naturligt vid fler sidor */
 .cv-preview-paper {
     background-color: #ffffff;
     width: 100%;
-    min-height: 297mm; /* Tvingar fram korrekt A4-höjd i förhållande till bredd */
+    /* Ta bort min-height: 297mm och låt innehållet + padding styra höjden */
+    min-height: auto; 
     box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.12);
-    padding: 50px;
+    padding: 40px;
     color: #222222;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 18px;
+    box-sizing: border-box; /* Räknar in padding i bredden/höjden */
+    overflow: visible;
 }
 
 /* Intern CV-typografi (Clean & ATS-vänlig) */
@@ -221,6 +224,10 @@ body {
     color: #555555;
 }
 
+.cv-section {
+    display: block;
+}
+
 /* Sektioner inuti CV:t */
 .cv-section h3 {
     font-size: 1.05rem;
@@ -231,6 +238,8 @@ body {
     margin-bottom: 12px;
     letter-spacing: 0.8px;
     font-weight: 700;
+    page-break-after: avoid;
+    break-after: avoid;
 }
 
 .cv-section p {
@@ -239,13 +248,56 @@ body {
     color: #333333;
 }
 
-/* Dynamiska list-items (Jobb & Skola) */
+/* 2. Drag-and-drop visuell indikator för CV-blocken */
 .cv-item {
     margin-bottom: 18px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    cursor: grab; /* Visar handikon för dragbarhet */
+    user-select: none;
+    transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
 .cv-item:last-child {
     margin-bottom: 0;
+}
+
+.cv-item:active {
+    cursor: grabbing;
+}
+
+/* FIXAT: Punkt tillagd framför klassnamnet */
+.cv-item.dragging {
+    opacity: 0.3;
+    outline: 2px dashed #000000;
+    outline-offset: 4px;
+    background-color: rgba(255, 222, 0, 0.15);
+}
+
+/* 3. Tydlig visuell linje i förhandsgranskningen för den manuella sidbrytningen */
+.html2pdf__page-break {
+    page-break-before: always;
+    break-before: page;
+    display: block;
+    height: 0;
+    margin: 20px 0;
+    border-top: 2px dashed #cc0000;
+    position: relative;
+    cursor: pointer;
+}
+
+.html2pdf__page-break::after {
+    content: "✂️ SIDBRYTNING (Klicka för att ta bort)";
+    position: absolute;
+    top: -11px;
+    right: 0;
+    background-color: #cc0000;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
 }
 
 .cv-item-header {
@@ -326,5 +378,29 @@ body {
     .cv-preview-paper {
         min-height: auto;
         padding: 30px;
+    }
+}
+
+/* ==========================================================================
+   5. PDF & PRINT-ANPASSNINGAR
+   ========================================================================== */
+@media print {
+    body {
+        background-color: #ffffff;
+    }
+    .cv-preview-paper {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        min-height: auto;
+        overflow: visible;
+    }
+    /* Döljer sidbrytningsikonen/texten på den faktiska PDF-utskriften */
+    .html2pdf__page-break::after {
+        display: none;
+    }
+    .html2pdf__page-break {
+        border-top: none;
     }
 }
